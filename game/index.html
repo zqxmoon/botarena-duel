@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable sealed-bid duel arena for autonomous bots</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">BA</span>
+    <div><h1>BotArena</h1><p>Replayable sealed-bid duels for autonomous bots</p></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="BotArena screens">
+    <button data-screen="arena" class="active">1 · Arena</button>
+    <button data-screen="replay">2 · Replay</button>
+    <button data-screen="leaderboard">3 · Leaderboard</button>
+    <button data-screen="compare">4 · Version compare</button>
+    <button data-screen="developer">5 · Developer</button>
+  </nav>
+</header>
+<div class="rules-strip" id="rules-strip">
+  <strong>Rules:</strong> 30 orders · size 1–5 · ceiling 8–28 · each bot starts each playing with
+  <b>24 capacity</b> · cost <b>3 / unit</b> · bid valid iff <b>cost &lt; bid ≤ ceiling</b> and capacity suffices ·
+  lowest valid bid wins · <b>Seat A priority</b> on equal bids · winner earns bid − cost ·
+  no valid bid → nobody · same 30 orders played <b>twice, seats swapped</b>, capacity reset to 24 · higher total wins, equal = draw
+</div>
+<main id="app"></main>
+<footer class="foot">Deterministic engine · same seed + same two bots = same duel log · no network, no accounts, no real money</footer>
+<script type="module" src="./src/arena-ui.js"></script>
+</body>
+</html>
